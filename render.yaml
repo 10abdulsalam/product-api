@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: product-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeployTrigger: 'off'

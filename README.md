@@ -38,3 +38,18 @@ return `400`, and requests for missing products return `404`.
 ```sh
 npm test
 ```
+
+## Deploy to Render
+
+Create a Render Blueprint from this repository and select `render.yaml` to
+provision the web service. The service uses Render's free plan and does not
+auto-deploy on its own; GitHub Actions runs the tests and triggers deployment
+when changes are pushed to `main` (or when the workflow is run manually).
+
+In the Render service settings, create a deploy hook. Add its URL to the
+GitHub repository as the Actions secret `RENDER_DEPLOY_HOOK_URL`. Keep the URL
+secret; anyone with it can trigger deployments.
+
+Products are stored in memory, so they can be lost when the service restarts
+or spins down. The free service can spin down after inactivity and may take a
+short time to respond to the next request.
